@@ -22,12 +22,12 @@ Subagentes mantêm o modelo com que foram iniciados.
 ## Instalação
 
 1. Clone o repositório em uma pasta fixa, por exemplo `C:\Ferramentas\Claudecode_Godmode-Plus`.
-2. Aponte a variável de ambiente `CLAUDE_CODE_PLUGIN_DIRS` para a pasta `godmode` dentro do repositório. No `settings.json` do Claude Code (`~/.claude/settings.json`):
+2. Aponte a variável de ambiente `CLAUDE_CODE_PLUGIN_DIRS` para a pasta do repositório. No `settings.json` do Claude Code (`~/.claude/settings.json`):
 
    ```json
    {
      "env": {
-       "CLAUDE_CODE_PLUGIN_DIRS": "C:/Ferramentas/Claudecode_Godmode-Plus/godmode"
+       "CLAUDE_CODE_PLUGIN_DIRS": "C:/Ferramentas/Claudecode_Godmode-Plus"
      }
    }
    ```
