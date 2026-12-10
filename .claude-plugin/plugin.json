@@ -1,0 +1,9 @@
+{
+  "name": "godmode",
+  "version": "0.1.0",
+  "description": "Escolhe Haiku, Sonnet ou Opus conforme a tarefa, com botão Auto/Manual e comando /godmode",
+  "author": { "name": "Luc4sL4mou" },
+  "license": "MIT",
+  "repository": "https://github.com/Luc4sL4mou/Claudecode_Godmode-Plus",
+  "types": "./types/index.d.ts"
+}
