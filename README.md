@@ -2,6 +2,12 @@
 
 Modo automático de modelo para o Claude Code: cada pedido é avaliado e a conversa roda em **Haiku** (tarefa simples), **Sonnet** (tarefa média) ou **Opus** (tarefa complexa). Você liga e desliga quando quiser.
 
+## Como aparece no VS Code
+
+![GodMode no VS Code, em modo Auto, com o modelo em uso indicado](docs/img/vscode-godmode.png)
+
+Acima da caixa de texto, o botão **Auto** e o indicador **em uso: haiku** mostram o modelo que a conversa está usando naquele momento.
+
 ## O que faz
 
 - **Botão na faixa acima da caixa de texto:** `✋ Manual` ou `⚡ Auto`.
