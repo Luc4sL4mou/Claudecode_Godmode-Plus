@@ -1,28 +1,26 @@
 # Claudecode_Godmode-Plus
 
-Modo automático de modelo para o Claude Code: cada pedido é avaliado e a conversa roda em **Haiku** (tarefa simples), **Sonnet** (tarefa média) ou **Opus** (tarefa complexa). Você liga e desliga quando quiser.
+Divisão de tarefas entre modelos para o Claude Code: no modo Auto, o **Sonnet** coordena a conversa e entrega as partes do trabalho a subagentes, com **Haiku** para buscar e ler, **Sonnet** para implementar e **Opus** só para a parte realmente difícil. Você liga e desliga quando quiser.
 
 ## Como aparece no VS Code
 
 ![GodMode no VS Code, em modo Auto, com o modelo em uso indicado](docs/img/vscode-godmode.png)
 
-Acima da caixa de texto, o botão **Auto** e o indicador **em uso: haiku** mostram o modelo que a conversa está usando naquele momento.
+Acima da caixa de texto, o botão **Auto** e o indicador **em uso** mostram o modelo da conversa principal (em Auto, `sonnet`).
 
 ## O que faz
 
 - **Botão na faixa acima da caixa de texto:** `✋ Manual` ou `⚡ Auto`.
 - **Manual:** usa o modelo que estiver no seletor, como sempre.
-- **Auto:** o seletor fica ignorado, e a faixa mostra o modelo em uso, por exemplo `em uso: opus`.
+- **Auto:** o seletor fica ignorado. A conversa principal roda no Sonnet, que recebe instruções para dividir tarefas de várias etapas entre subagentes e escolher o modelo de cada um. Se ele criar um subagente sem escolher o modelo, o GodMode avalia o pedido do subagente e escolhe.
 - **Comando `/godmode`:** alterna entre Auto e Manual. `/godmode on` liga o Auto e `/godmode off` desliga.
 - O modo escolhido fica salvo entre sessões.
 
-Um pedido curto de continuação ("sim, pode fazer") mantém o modelo da tarefa anterior, para não cair no Haiku no meio de algo difícil.
-
-Subagentes mantêm o modelo com que foram iniciados.
+Tarefas pequenas (uma resposta, uma consulta, uma edição em um arquivo) o Sonnet faz sozinho, sem criar subagentes.
 
 ## Requisitos
 
-- Claude Code com suporte a mods de funções (hooks) com `$.model.classify` e `turn.step`.
+- Claude Code com suporte a mods de funções (hooks) com `$.model.classify`, `turn.step`, `tool.call` e `prompt.compose`.
 - Testado com o Claude Code no VS Code.
 
 ## Instalação
@@ -44,8 +42,8 @@ Sessões já abertas não recebem a mudança: feche e abra de novo.
 
 ## Limitações
 
-- A troca acontece **por pedido**, não no meio de uma resposta.
-- Trocar de modelo no meio de uma conversa longa perde o cache, então o Auto pode gastar mais nesse caso.
+- Ligar ou desligar o Auto muda as instruções de divisão **a partir da próxima conversa**; o modelo da conversa principal muda na hora.
+- Quem decide dividir é o Sonnet: em alguns pedidos ele pode preferir fazer tudo sozinho.
 - O indicador mostra o modelo **pedido**. Se o Claude Code usar um modelo de reserva, a faixa não percebe.
 - Um mod não consegue desativar o seletor de modelo; em Auto ele apenas é ignorado.
 
